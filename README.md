@@ -30,22 +30,21 @@ is the business's day, not UTC's.
 
 ## Tests
 
-The core (inbox, parsing, lateness, follow-up, decision log, report, model client) is dependency-free, so its tests
-run from a clean clone with **no install**:
-
 ```sh
-node --test tests/core/*.test.ts      # 25 tests
+npm test
 ```
 
-The MCP server and its sign-in tests are the only part that needs the dependency:
+34 tests. The core (inbox, parsing, lateness, follow-up, decision log, report, model client) is dependency-free:
+its 25 tests run on a clean clone with no install, on Node 22.6+ where TypeScript type stripping is built in. The
+9 MCP tests need the SDK — with it they run, without it they skip and say why (`run npm ci, then npm test`), so
+`npm test` on a machine that has installed nothing passes on the core instead of failing.
 
 ```sh
 npm ci
-npm run test:mcp                      # 9 tests
+npm test              # 25 core + 9 MCP
+npm run test:mcp      # the MCP tests on their own
 npm run typecheck
 ```
-
-Total: 34 tests, all green on Node 24 (type stripping is native from Node 22.6).
 
 ## The shape
 

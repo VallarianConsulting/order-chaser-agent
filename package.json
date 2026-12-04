@@ -7,7 +7,7 @@
     "node": ">=22.6"
   },
   "scripts": {
-    "test": "node --test tests/core/*.test.ts",
+    "test": "node --test tests/core/*.test.ts tests/mcp/*.test.ts",
     "test:mcp": "node --test tests/mcp/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
